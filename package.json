@@ -1,0 +1,23 @@
+{
+  "name": "leedrive",
+  "version": "1.0.0",
+  "description": "leeDrive — a personal cloud drive on Azure Blob Storage with Microsoft Entra ID sign-in",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.4.0",
+    "@azure/msal-node": "^2.13.0",
+    "@azure/storage-blob": "^12.24.0",
+    "busboy": "^1.6.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "uuid": "^9.0.1"
+  }
+}

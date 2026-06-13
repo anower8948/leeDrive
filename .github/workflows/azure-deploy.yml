@@ -1,0 +1,41 @@
+# Deploy leeDrive to Azure App Service whenever main is updated.
+#
+# One-time setup:
+#   1. In the Azure Portal, open your Web App → "Get publish profile" and download it.
+#   2. In your GitHub repo: Settings → Secrets and variables → Actions →
+#      add a secret named AZURE_WEBAPP_PUBLISH_PROFILE with the file's content.
+#   3. Change AZURE_WEBAPP_NAME below to your Web App's name.
+#
+# (Alternatively, use the Azure Portal's Deployment Center → GitHub, which
+# generates a workflow like this for you automatically.)
+
+name: Deploy leeDrive to Azure Web App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: leedrive   # ← change to your Web App name
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci --omit=dev
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: .
